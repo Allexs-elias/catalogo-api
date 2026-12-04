@@ -1,1 +1,33 @@
-<p>admin works!</p>
+<div class="admin">
+
+  <h2>Panel de administración</h2>
+  <p>Bienvenido al panel de administración.</p>
+
+  <form (ngSubmit)="guardar()">
+
+    <label>Nombre</label>
+    <input
+      type="text"
+      name="nombre"
+      [(ngModel)]="nombre"
+      (ngModelChange)="hayCambios = true"
+      required
+    >
+
+    <label>Descripción</label>
+    <textarea
+      name="descripcion"
+      [(ngModel)]="descripcion"
+      (ngModelChange)="hayCambios = true"
+      required
+    ></textarea>
+
+    <button type="submit">Guardar</button>
+
+  </form>
+
+  @if (mensaje) {
+    <p>{{ mensaje }}</p>
+  }
+
+</div>

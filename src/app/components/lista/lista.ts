@@ -1,4 +1,6 @@
-import { Component, OnInit, inject, signal, computed } from '@angular/core';
+import { Component, OnInit, inject, signal, computed, DestroyRef } from '@angular/core';
+import { Router, ActivatedRoute } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ApiService } from '../../services/api';
 import { Personaje } from '../../interfaces/personaje.interface';
 import { Tarjeta } from '../tarjeta/tarjeta';
@@ -12,6 +14,9 @@ import { Tarjeta } from '../tarjeta/tarjeta';
 export class Lista implements OnInit {
 
   private api = inject(ApiService);
+  private router = inject(Router);
+  private route = inject(ActivatedRoute);
+  private destroyRef = inject(DestroyRef);
 
   personajes = signal<Personaje[]>([]);
   cargando = signal(true);
@@ -32,7 +37,17 @@ export class Lista implements OnInit {
   );
 
   ngOnInit(): void {
-    this.cargarPersonajes();
+    this.route.queryParamMap.pipe(
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(params => {
+      const numero = Number(params.get('pagina') || 1);
+
+      this.pagina.set(
+        Number.isInteger(numero) && numero > 0 ? numero : 1
+      );
+
+      this.cargarPersonajes();
+    });
   }
 
   cargarPersonajes(): void {
@@ -57,7 +72,12 @@ export class Lista implements OnInit {
     if (cambio === 1 && !this.siguiente()) return;
     if (cambio === -1 && !this.anterior()) return;
 
-    this.pagina.update(p => p + cambio);
-    this.cargarPersonajes();
+    const nuevaPagina = this.pagina() + cambio;
+
+    this.router.navigate([], {
+      relativeTo: this.route,
+      queryParams: { pagina: nuevaPagina },
+      queryParamsHandling: 'merge'
+    });
   }
 }

@@ -1,0 +1,14 @@
+.detalle {
+  padding: 20px;
+}
+
+img {
+  width: 250px;
+  border-radius: 5px;
+}
+
+button {
+  padding: 8px 15px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}

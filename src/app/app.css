@@ -3,6 +3,7 @@ nav {
   gap: 20px;
   padding: 15px;
   background-color: #eeeeee;
+  align-items: center;
 }
 
 nav a {
@@ -15,4 +16,10 @@ nav a {
   background-color: #333;
   color: white !important;
   border-radius: 4px;
+}
+
+nav button {
+  margin-left: auto;
+  padding: 8px 12px;
+  cursor: pointer;
 }

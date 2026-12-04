@@ -5,5 +5,9 @@
     <h3>{{ personaje().name }}</h3>
     <p>Especie: {{ personaje().species }}</p>
     <p>Estado: {{ personaje().status }}</p>
+
+    <a [routerLink]="['/catalogo', personaje().id]">
+      Ver detalles
+    </a>
   </div>
 </div>

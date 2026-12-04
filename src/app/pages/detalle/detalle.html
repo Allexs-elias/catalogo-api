@@ -1,1 +1,24 @@
-<p>detalle works!</p>
+<div class="detalle">
+
+  <button (click)="volver()">Volver</button>
+
+  @if (cargando) {
+    <p>Cargando personaje...</p>
+  }
+
+  @if (error) {
+    <p>{{ error }}</p>
+  }
+
+  @if (personaje) {
+    <h2>{{ personaje.name }}</h2>
+
+    <img [src]="personaje.image" [alt]="personaje.name">
+
+    <p>ID: {{ personaje.id }}</p>
+    <p>Especie: {{ personaje.species }}</p>
+    <p>Estado: {{ personaje.status }}</p>
+    <p>Género: {{ personaje.gender }}</p>
+  }
+
+</div>

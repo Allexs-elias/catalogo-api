@@ -1,0 +1,24 @@
+.admin {
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 20px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+input, textarea {
+  padding: 10px;
+}
+
+textarea {
+  min-height: 100px;
+}
+
+button {
+  padding: 10px;
+  cursor: pointer;
+}
