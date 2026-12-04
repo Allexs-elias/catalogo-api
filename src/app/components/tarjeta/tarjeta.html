@@ -1,1 +1,9 @@
-<p>tarjeta works!</p>
+<div class="tarjeta">
+  <img [src]="personaje().image" [alt]="personaje().name">
+
+  <div class="informacion">
+    <h3>{{ personaje().name }}</h3>
+    <p>Especie: {{ personaje().species }}</p>
+    <p>Estado: {{ personaje().status }}</p>
+  </div>
+</div>
