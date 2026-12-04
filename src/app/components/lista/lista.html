@@ -1,1 +1,47 @@
-<p>lista works!</p>
+<div class="contenedor">
+
+  <h1>Catálogo de personajes</h1>
+  <p>Rick and Morty API</p>
+
+  <input
+    type="text"
+    placeholder="Buscar personaje..."
+    [value]="busqueda()"
+    (input)="busqueda.set($any($event.target).value)"
+  >
+
+  @if (cargando()) {
+    <p>Cargando...</p>
+  } @else if (error()) {
+    <p class="error">{{ error() }}</p>
+
+    <button (click)="cargarPersonajes()">
+      Reintentar
+    </button>
+  } @else {
+    <div class="lista">
+      @for (p of personajesFiltrados(); track p.id) {
+        <app-tarjeta [personaje]="p" />
+      } @empty {
+        <p>No hay resultados.</p>
+      }
+    </div>
+
+    <div class="paginacion">
+      <button
+        (click)="cambiarPagina(-1)"
+        [disabled]="!anterior()">
+        Anterior
+      </button>
+
+      <span>Página {{ pagina() }}</span>
+
+      <button
+        (click)="cambiarPagina(1)"
+        [disabled]="!siguiente()">
+        Siguiente
+      </button>
+    </div>
+  }
+
+</div>
